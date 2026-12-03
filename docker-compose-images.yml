@@ -25,3 +25,12 @@ services:
       - aoc-server
     environment:
       - WEBSOCKETURL=ws://aoc-server:1337/
+  aoc-kt:
+    container_name: aoc-kt
+    image: ghcr.io/schlauer-hax/aoc-kt
+    depends_on:
+      - aoc-server
+    links:
+      - aoc-server
+    environment:
+      - WEBSOCKETURL=ws://aoc-server:1337/

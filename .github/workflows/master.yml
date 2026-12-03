@@ -47,6 +47,15 @@ jobs:
           labels: |
             org.opencontainers.image.source="https://github.com/Schlauer-Hax/advent-of-code"
 
+      - name: Build and push aockt
+        uses: docker/build-push-action@v3
+        with:
+          context: ./clients/kotlin/
+          push: true
+          tags: ghcr.io/schlauer-hax/aoc-kt
+          labels: |
+            org.opencontainers.image.source="https://github.com/Schlauer-Hax/advent-of-code"
+
       - name: Deploy
         env:
           HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
