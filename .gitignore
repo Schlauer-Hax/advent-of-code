@@ -9,3 +9,6 @@ node_modules/
 helper/testinput.txt
 deno.lock
 data/
+.gradle/
+build/
+.kotlin/
