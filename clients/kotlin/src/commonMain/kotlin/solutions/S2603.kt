@@ -9,7 +9,7 @@ class S2603 : Solution {
         for (size in 1 until lines.size) {
             for (x in 0 until lines.size - size) {
                 for (y in 0 until lines.size - size) {
-                    if (listOf(lines[y][x], lines[y + size][x], lines[y][x + size], lines[y + size][x + size]).all { it == '#' }) {
+                    if (lines[y][x] == '#' && lines[y + size][x] == '#' && lines[y][x + size] == '#' && lines[y + size][x + size] == '#') {
                         count++
                     }
                 }
@@ -24,12 +24,11 @@ class S2603 : Solution {
             for (rotation in 0 until size) {
                 for (x in 0 until lines.size - size) {
                     for (y in rotation until lines.size - size + rotation) {
-                        if (listOf(
-                                lines[y][x],                                  // links oben
-                                lines[y + size - rotation][x + rotation],     // links unten
-                                lines[y - rotation][x + size - rotation],     // rechts oben
-                                lines[y + size - 2 * rotation][x + size],     // rechts unten
-                            ).all { it == '#' }) count++
+                        if (lines[y][x] == '#' &&                                  // links oben
+                            lines[y + size - rotation][x + rotation] == '#' &&     // links unten
+                            lines[y - rotation][x + size - rotation] == '#' &&     // rechts oben
+                            lines[y + size - 2 * rotation][x + size] == '#'        // rechts unten
+                        ) count++
                     }
                 }
             }

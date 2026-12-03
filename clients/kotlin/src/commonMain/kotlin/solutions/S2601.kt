@@ -3,15 +3,10 @@ package solutions
 import Solution
 
 class S2601 : Solution {
-    override val firstPart = { input: String ->
-        input.split("\n")
-            .map(String::toInt).groupBy { it }.map {it.key to it.value.size}
-            .sortedByDescending { it.second }.take(3).map{it.first}.reduce(Int::times)
-    }
+    override val firstPart = { input: String -> top3(input, compareByDescending { it.value }) }
+    override val secondPart = { input: String -> top3(input, compareBy { it.value }) }
 
-    override val secondPart = { input: String ->
-        input.split("\n")
-            .map(String::toInt).groupBy { it }.map {it.key to it.value.size}
-            .sortedBy { it.second }.take(3).map{it.first}.reduce(Int::times)
-    }
+    private fun top3(input: String, comparator: Comparator<Map.Entry<Int, Int>>) =
+        input.lines().map(String::toInt).groupingBy { it }.eachCount()
+            .entries.sortedWith(comparator).take(3).map { it.key }.reduce(Int::times)
 }
