@@ -34,8 +34,9 @@ class S2604 : Solution {
         }
     }
 
-    override val secondPart = secondPart@{ input: String ->
-        val line = input.lines().joinToString("")
+    override val secondPart = secondPart@{ input: String -> smallest(input.lines().joinToString("")) }
+
+    private val smallest = smallest@{ line: String ->
         for (j in 1 until line.length) {
             val testBuilder = StringBuilder()
             while (testBuilder.length < line.length) {
@@ -43,9 +44,9 @@ class S2604 : Solution {
             }
             val test = testBuilder.toString()
             if (line.indices.all { test[it] == '?' || test[it] == line[it] || line[it] == '?' }) {
-                return@secondPart j
+                return@smallest j
             }
         }
-        return@secondPart line.length
+        line.length
     }
 }
