@@ -1,0 +1,42 @@
+import solutions.S2604
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class S2604Test {
+
+    val input = """
+        rgbrgbrgbr
+        ?rv
+        o??v???y
+        ??bg?v??
+        ??b?????
+        ???
+    """.trimIndent()
+
+    val input2 = """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+    """.trimIndent()
+
+    @Test
+    fun test() {
+        assertEquals(16,S2604().firstPart(input))
+    }
+
+    @Test
+    fun test2() {
+        assertEquals(16,S2604().secondPart(input2))
+    }
+}
